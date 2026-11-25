@@ -11,6 +11,7 @@ astro:
   home: boat_computer                         # where test/rec/mark/apply/status/log/bundle run: a host shell without ROS forwards them there (--here: don't)
   data: null                                  # data dir: ASTRO_DATA unless a vessel sets one (workspace-relative)
   sim: null                                   # sim backend command (`astro sim up|down|status|check`); the sim vessel sets it
+  instance_env: null                          # the sim backend's instance variable (ASTRO_SIM_INSTANCE=N); the sim vessel sets it
   help: ['${CRANE_DIR:-~/crane_ml}/help.yaml']   # more help.yaml groups: crane's verbs (astro crane doctor, ...)
   bundle_next: 'next: astro crane fit {bundle}'  # printed after astro bundle
   test_needs: [localization, drive]   # stacks `astro test` starts first when down; a test's own needs in tests.yaml replace them
@@ -37,16 +38,16 @@ astro:
       host: boat_computer
       run: ros2 launch mhseals_hardware drive.launch.py
       ready: [/command_mux/state, /thrusters/pwm]
-      needs: [localization]
+      needs: []                     # driver and mux need no odometry; the velocity controller's users (tests, trial) need localization
       default: true
       with: {controller: 'controller:=true'}
     nav:            # Nav2
       host: boat_computer
       run: ros2 launch mhseals_nav device.launch.py device:=odroid only:=navigation
-      ready: [/local_costmap/costmap]
+      ready: [/local_costmap/costmap_updates]   # the full grid is latched once (transient local); updates come every cycle
       needs: [localization]
       default: false
-      with: {}
+      with: {pool: 'preset:=pool', lake: 'preset:=lake'}   # mhseals_nav config/nav2_presets/<name>.yaml
     mapping:        # RTAB-Map
       host: boat_computer
       run: ros2 launch mhseals_nav device.launch.py device:=odroid only:=mapping
