@@ -4,6 +4,8 @@ extends: blastoise
 kind: vessel
 network_env: network.env
 registry: devices.yaml
+# The sim's /thrusters/pwm index i drives the plant's thruster i (FL, FR, RR, RL): canonical outputs, never the boat's wiring.
+thrusters: {channel_map: [1, 2, 3, 4]}
 astro:
   state: ~/.config/mhseals/hardware_sim.yaml
   data: bags/sim
