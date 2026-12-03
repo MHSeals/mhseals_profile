@@ -9,7 +9,7 @@
   ],
   "ros_domain": "42",
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "blastoise-jetson (MAC 3c:6d:66:bf:6b:e2 (eth0))",
    "network": "<root>/blastoise/network.env",
    "registry": "<root>/blastoise/devices.yaml",
@@ -26,7 +26,7 @@
   ],
   "ros_domain": "42",
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "blastoise-odroid (MAC 56:e2:03:5c:60:22 (eth0))",
    "network": "<root>/blastoise/network.env",
    "registry": "<root>/blastoise/devices.yaml",
@@ -351,7 +351,7 @@
   ],
   "ros_domain": "42",
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "somelaptop (--host/ASTRO_HOST; no registry lists it: a generic control station)",
    "network": "<root>/blastoise/network.env",
    "registry": "<root>/blastoise/devices.yaml",
@@ -369,7 +369,7 @@
   ],
   "ros_domain": null,
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "none (no match: hostname somelaptop; MACs checked: none; addresses: none)",
    "vessel": "none: pass --vessel V (device verbs and env need one)"
   }
@@ -386,7 +386,7 @@
   ],
   "ros_domain": "42",
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "somelaptop (boat LAN 192.168.0.57 in 192.168.0.0/24: a generic control station)",
    "network": "<root>/blastoise/network.env",
    "registry": "<root>/blastoise/devices.yaml",
@@ -404,7 +404,7 @@
   ],
   "ros_domain": "101",
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "none (no match: hostname somelaptop; MACs checked: none; addresses: none)",
    "network": "<root>/sim/network.env",
    "registry": "<root>/sim/devices.yaml",
@@ -421,7 +421,7 @@
   ],
   "ros_domain": null,
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "none (no match: hostname somelaptop; MACs checked: none; addresses: none)",
    "network": "none",
    "registry": "none",
@@ -447,7 +447,7 @@
   ],
   "ros_domain": "42",
   "whoami": {
-   "fleet": "roboboat; members blastoise:vessel control_station:station sim:vessel squirtle:vessel",
+   "fleet": "roboboat; members blastoise:vessel control_station:station sim:robot squirtle:vessel",
    "host": "tranquility (hostname tranquility)",
    "network": "<root>/blastoise/network.env",
    "registry": "<root>/blastoise/devices.yaml",

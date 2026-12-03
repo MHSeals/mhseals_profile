@@ -3,7 +3,7 @@
 # run lines': its stacks start with the boat's commands; MHSEALS_SIM gives them the sim clock, and pins.yaml's
 # virtual board gives drive its topic outputs.
 extends: blastoise
-kind: vessel
+kind: robot
 network_env: network.env
 registry: devices.yaml
 # The sim's /thrusters/pwm index i drives the plant's thruster i (FL, FR, RR, RL), the thruster group's order;
@@ -12,14 +12,16 @@ astro:
   state: ~/.config/mhseals/hardware_sim.yaml
   data: bags/sim
   sim: '${CRANE_DIR:-~/crane_ml}/bin/crane sim'   # the sim backend; astro exports this profile's env
-  instance_env: CRANE_SIM_INSTANCE   # ASTRO_SIM_INSTANCE=N runs instance N (domain 101+N, container sim_up_ros_N)
+  instance_env: CRANE_SIM_INSTANCE   # ASTRO_SIM_INSTANCE=N runs instance N (domain 101-N, container sim_up_ros_N)
   sim_time: true     # astro test follows /clock
   env: {MHSEALS_SIM: 'true'}   # mhseals defaults: sim / use_sim_time true
   field: {auto: false}   # sim runs file no automatic issues (astro issue still works)
-  # drive and mission run the boat's lines (roboboat); the sim backend already runs localization, perception,
-  # Nav2 and mapping (device.launch device:=sim).
+  # drive, mapping and navigation run the boat's lines in the sim container; the sim backend already runs the
+  # sensors (its bridge), localization, perception and its own navigation. astro up navigation --with PRESET stops
+  # the backend's Nav2 (stop:) and starts it with the preset.
   stacks:
-    localization: {run: null, ready: [/odom/local]}
-    perception: {run: null, ready: [/points, /front_camera/camera_info]}
-    nav: {run: null}
-    mapping: {run: null}
+    sensors: {run: null, ready: {boat_computer: [], camera_host: [/points, /front_camera/camera_info]}}
+    localization: {run: null}
+    perception: {run: null}
+    navigation:
+      stop: pkill -INT -f -- '__node:=(controller_server|planner_server|behavior_server|bt_navigator|waypoint_follower|velocity_smoother|lifecycle_manager_navigation)( |$)'

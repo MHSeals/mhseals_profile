@@ -96,7 +96,7 @@ def resolved(astro, extra=None):
             out['members'][m] = yaml.safe_dump({k: v for k, v in shown.items() if k not in FACTS}, sort_keys=False)
         kinds = {}
         for vessel in members:
-            if 'kind: vessel' not in Path(root, vessel, 'profile.yaml').read_text():
+            if not re.search(r'^kind: (robot|vessel)\b', Path(root, vessel, 'profile.yaml').read_text(), re.M):
                 continue
             netenv = Path(root, vessel, 'network.env')
             for kind in sorted(p.stem for p in Path(root).glob('*/*.yaml') if p.stem not in ('profile', 'topology', 'devices')):

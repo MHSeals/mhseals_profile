@@ -52,7 +52,7 @@ class ShippedProfiles(unittest.TestCase):
     def test_every_member_loads_and_each_vessel_kind_has_its_driver(self):
         run = self.hw('whoami')
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn('members blastoise:vessel control_station:station sim:vessel squirtle:vessel', run.stdout)
+        self.assertIn('members blastoise:vessel control_station:station sim:robot squirtle:vessel', run.stdout)
         shown = yaml.safe_load(self.hw('profile', 'show', 'blastoise').stdout)
         for kind in set(shown) - {'profile', 'network_env', 'registry'} - FACTS:
             with self.subTest(kind=kind):
