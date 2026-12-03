@@ -4,9 +4,11 @@ ASTRO_DOCK is an astro_dock checkout (default: ../astro_dock, or the parent when
 profiles/ submodule). Nothing is contacted: hostnames and NICs are faked.
 """
 import os
+import shlex
 import shutil
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 import unittest.mock
@@ -100,7 +102,7 @@ class ShippedProfiles(unittest.TestCase):
             run = self.hw('--host', host, 'hosts', 'repos')
             self.assertEqual(run.returncode, 0, run.stderr)
             return [line.split()[0] for line in run.stdout.splitlines()]
-        everyone = ['mhseals_hardware', 'mhseals_nav']
+        everyone = ['tether', 'mhseals_hardware', 'mhseals_nav']
         self.assertEqual(repos('blastoise-odroid'), everyone)
         self.assertEqual(repos('blastoise-jetson'), everyone + ['direct_lidar_inertial_odometry'])
         station = everyone + ['rviz-plugin-zed-od', 'zed-ros2-wrapper']
@@ -118,7 +120,7 @@ class ShippedProfiles(unittest.TestCase):
 @unittest.skipUnless(configuration or os.environ.get('REQUIRE_HARDWARE'), 'needs mhseals_hardware on PYTHONPATH')
 class ThrusterWiring(unittest.TestCase):
     def test_every_vessel_loads_with_the_thruster_drivers_strict_reader(self):
-        """Duplicate keys, a non-wiring key or a bad channel_map refuse here, not first on the boat."""
+        """Duplicate keys or a key the driver does not know refuse here, not first on the boat."""
         self.assertIsNotNone(configuration, 'REQUIRE_HARDWARE is set but mhseals_hardware does not import')
         with tempfile.NamedTemporaryFile('w', suffix='.yaml') as empty:
             empty.write('{}\n')
@@ -127,11 +129,35 @@ class ThrusterWiring(unittest.TestCase):
                 with self.subTest(vessel=env.parent.name), unittest.mock.patch.dict(
                         os.environ, {'ASTRO_NETWORK_ENV': str(env)}):
                     getattr(vessel.section, "cache_clear", lambda: None)()
-                    config = configuration.load_config(empty.name)
-                    wiring = yaml.safe_load((env.parent / 'profile.yaml').read_text()).get('thrusters')
-                    if wiring and 'channel_map' in wiring:
-                        self.assertEqual(config['channel_map'], wiring['channel_map'])
+                    configuration.load_config(empty.name)
         getattr(vessel.section, "cache_clear", lambda: None)()
+
+
+
+TETHER = next((Path(p) for p in (os.environ.get('TETHER_DIR'), ASTRO and ASTRO / 'src' / 'tether')
+               if p and (Path(p) / 'tether' / 'pinmap.py').exists()), None)
+
+
+@unittest.skipUnless(TETHER and LOADER, 'needs tether (TETHER_DIR, else src/tether) and an astro_dock checkout')
+class PinMaps(unittest.TestCase):
+    @staticmethod
+    def layers(directory):
+        """TETHER_MAP for a profile, as astro exports it (the chain's pins.yaml files, root first)."""
+        meta = subprocess.run([sys.executable, '-I', str(ASTRO / 'devices' / 'profile.py'), 'meta', str(directory)],
+                              capture_output=True, text=True, check=True, env={**os.environ, 'TETHER_MAP': ''})
+        line = next(line for line in meta.stdout.splitlines() if 'TETHER_MAP=' in line)
+        return shlex.split(line.split('TETHER_MAP=', 1)[1])[0]
+
+    def test_every_pin_map_loads(self):
+        """A pin on a pin its board lacks, a kind it cannot take or a broken group refuses here."""
+        sys.path.insert(0, str(TETHER))
+        from tether import pinmap
+        for file in sorted(HERE.glob('*/pins.yaml')):
+            with self.subTest(vessel=file.parent.name):
+                loaded = pinmap.load(self.layers(file.parent))
+                self.assertTrue(loaded.pins)
+        sim = pinmap.load(self.layers(HERE / 'sim'))
+        self.assertEqual({b.driver for b in sim.boards.values()}, {'virtual'})
 
 
 if __name__ == '__main__':

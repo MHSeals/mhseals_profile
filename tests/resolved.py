@@ -18,9 +18,10 @@ import tempfile
 import yaml
 
 # Profile sections that the team's code or astro reads but no hw.sh driver owns (hull: the boat outline;
-# thrusters: mhseals_hardware's load_config, which test_profiles' ThrusterWiring loads; astro: the astro CLI's
-# pointers to team files). astro_dock only echoes them, so the record leaves them out.
-FACTS = {'hull', 'thrusters', 'astro'}
+# thrusters: mhseals_hardware's load_config, which test_profiles' ThrusterWiring loads; pins: tether's pin map,
+# which test_profiles' PinMaps loads; astro: the astro CLI's pointers to team files). astro_dock only echoes
+# them, so the record leaves them out.
+FACTS = {'hull', 'thrusters', 'pins', 'astro'}
 
 # The boat computers' permanent MACs, from their reservations (STATIC_LEASES: MAC=hostname=address ...).
 LEASES = re.search(r'^STATIC_LEASES="([^"]*)"', (Path(__file__).resolve().parents[1] / 'blastoise/network.env')

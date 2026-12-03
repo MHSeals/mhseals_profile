@@ -1,0 +1,4 @@
+# The sim keeps blastoise's pin map on a board with no hardware: the same names and values reach /pins/state
+# and /thrusters/pwm as on the boat.
+boards:
+  main: {type: virtual}

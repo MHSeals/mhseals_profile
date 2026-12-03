@@ -1,0 +1,12 @@
+# Blastoise's named pins (tether; `astro tether` shows and edits them). The thruster group lists its ESCs in
+# the mixer's canonical order FL, FR, RR, RL; power is the MOSFET that feeds the ESCs (on last, off first).
+boards:
+  main: {type: odroid-m2}
+pins:
+  thruster_fl:    {at: main/7, kind: esc}
+  thruster_fr:    {at: main/15, kind: esc}
+  thruster_rr:    {at: main/12, kind: esc}
+  thruster_rl:    {at: main/33, kind: esc}
+  thruster_power: {at: main/13, kind: switch}
+groups:
+  thrusters: {pins: [thruster_fl, thruster_fr, thruster_rr, thruster_rl], power: thruster_power}
