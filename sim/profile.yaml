@@ -1,5 +1,7 @@
-# The crane_ml sim as a vessel: blastoise's facts on this machine only, on a private ROS domain, with its own
-# state file and data dir so a sim run never touches the boat's values.
+# The crane_ml sim as a robot: blastoise's facts on this machine only, on a private ROS domain, with its own
+# state file and data dir so a sim run never touches the boat's values. Sim-ness is this profile's, not the
+# run lines': its stacks start with the boat's commands; MHSEALS_SIM gives them the sim clock, and pins.yaml's
+# virtual board gives drive its topic outputs.
 extends: blastoise
 kind: vessel
 network_env: network.env
@@ -11,11 +13,13 @@ astro:
   data: bags/sim
   sim: '${CRANE_DIR:-~/crane_ml}/bin/crane sim'   # the sim backend; astro exports this profile's env
   instance_env: CRANE_SIM_INSTANCE   # ASTRO_SIM_INSTANCE=N runs instance N (domain 101+N, container sim_up_ros_N)
+  sim_time: true     # astro test follows /clock
+  env: {MHSEALS_SIM: 'true'}   # mhseals defaults: sim / use_sim_time true
   field: {auto: false}   # sim runs file no automatic issues (astro issue still works)
-  stacks:       # the sim backend already runs localization, perception, Nav2 and mapping (device.launch device:=sim)
+  # drive and mission run the boat's lines (roboboat); the sim backend already runs localization, perception,
+  # Nav2 and mapping (device.launch device:=sim).
+  stacks:
     localization: {run: null, ready: [/odom/local]}
     perception: {run: null, ready: [/points, /front_camera/camera_info]}
-    drive: {run: ros2 launch mhseals_hardware drive.launch.py use_sim_time:=true}
     nav: {run: null}
     mapping: {run: null}
-    mission: {run: ros2 run mhseals_nav run_task --task mission --ros-args -p use_sim_time:=true}

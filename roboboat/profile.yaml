@@ -9,9 +9,13 @@ astro:
   check: ros2 run mhseals_hardware config_check   # validates state after apply
   events: /events
   home: boat_computer                         # where test/rec/mark/apply/status/log/bundle run: a host shell without ROS forwards them there (--here: don't)
-  data: null                                  # data dir: ASTRO_DATA unless a vessel sets one (workspace-relative)
-  sim: null                                   # sim backend command (`astro sim up|down|status|check`); the sim vessel sets it
-  instance_env: null                          # the sim backend's instance variable (ASTRO_SIM_INSTANCE=N); the sim vessel sets it
+  data: null                                  # data dir: ASTRO_DATA unless a robot sets one (workspace-relative)
+  sim: null                                   # sim backend command (`astro sim up|down|status|check`); the sim robot sets it
+  instance_env: null                          # the sim backend's instance variable (ASTRO_SIM_INSTANCE=N); the sim robot sets it
+  sim_time: false                             # astro test follows /clock; the sim robot sets it
+  # Variables astro exports to every command it starts for this robot. MHSEALS_SIM=true (the sim robot) makes
+  # mhseals launch files, drive and run_task/trial default to the sim clock; unset is false.
+  env: {}
   help: ['${CRANE_DIR:-~/crane_ml}/help.yaml']   # more help.yaml groups: crane's verbs (astro crane doctor, ...)
   bundle_next: 'next: astro crane fit {bundle}'  # printed after astro bundle
   test_needs: [localization, drive]   # stacks `astro test` starts first when down; a test's own needs in tests.yaml replace them
