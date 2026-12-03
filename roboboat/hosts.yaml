@@ -4,15 +4,13 @@ driver: hosts/fleet
 repos:                          # per registry role, plus all: a host checks out all and its roles' repos
   all: [tether, mhseals_hardware, mhseals_nav]   # apply fast-forwards them; setup's repos stage clones and builds them
   boat_computer: []
-  camera_host: [direct_lidar_inertial_odometry]           # the lidar host
+  camera_host: []
   operator: [rviz-plugin-zed-od, zed-ros2-wrapper]   # ZED messages for RViz
   gateway: []
 sources:                        # src/NAME: clone URL, branch (default main); repos picks from these
   tether: {url: https://github.com/1unarzDev/tether.git}   # named pins (mhseals_hardware claims its thrusters through it)
   mhseals_hardware: {url: https://github.com/MHSeals/mhseals_hardware.git}
   mhseals_nav: {url: https://github.com/MHSeals/mhseals_nav.git}
-  direct_lidar_inertial_odometry:   # optional DLIO odometry of mhseals_nav's odom.launch.py
-    {url: https://github.com/vectr-ucla/direct_lidar_inertial_odometry.git, branch: feature/ros2}
   rviz-plugin-zed-od: {url: https://github.com/mhseals/rviz-plugin-zed-od.git}
   zed-ros2-wrapper: {url: https://github.com/stereolabs/zed-ros2-wrapper.git, branch: master}   # the Jetson image bakes its own
 compose_project: astro_dock_devcontainer

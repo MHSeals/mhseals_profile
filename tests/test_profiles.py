@@ -104,7 +104,7 @@ class ShippedProfiles(unittest.TestCase):
             return [line.split()[0] for line in run.stdout.splitlines()]
         everyone = ['tether', 'mhseals_hardware', 'mhseals_nav']
         self.assertEqual(repos('blastoise-odroid'), everyone)
-        self.assertEqual(repos('blastoise-jetson'), everyone + ['direct_lidar_inertial_odometry'])
+        self.assertEqual(repos('blastoise-jetson'), everyone)
         station = everyone + ['rviz-plugin-zed-od', 'zed-ros2-wrapper']
         self.assertEqual(repos('tranquility'), station)
         self.assertEqual(repos('somelaptop'), station)   # generic
