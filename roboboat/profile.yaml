@@ -16,7 +16,7 @@ astro:
   # Variables astro exports to every command it starts for this robot. MHSEALS_SIM=true (the sim robot) makes
   # mhseals launch files, drive and run_task/trial default to the sim clock; unset is false.
   env: {}
-  help: ['${CRANE_DIR:-~/crane_ml}/help.yaml']   # more help.yaml groups: crane's verbs (astro crane doctor, ...)
+  help: [{file: '${CRANE_DIR:-~/crane_ml}/help.yaml', place: host}]   # crane's verbs (astro crane doctor, ...); crane is installed on the computer, not in its container
   bundle_next: 'next: astro crane fit {bundle}'  # printed after astro bundle
   test_needs: [localization, drive]   # stacks `astro test` starts first when down; a test's own needs in tests.yaml replace them
   field: {repo: MHSeals/mhseals_field, url: 'https://github.com/MHSeals/mhseals_field.git',
