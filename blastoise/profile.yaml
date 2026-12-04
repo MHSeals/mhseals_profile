@@ -10,3 +10,7 @@ lidar: {model: VLP16, mac: 60:76:88:38:35:85, rpm: 600}   # VLP-16-A, firmware 3
 # bridged by the 0.63 long cross-bar deck; length with the thrusters.
 hull: {shape: catamaran, length: 1.34, beam: 0.9, pontoon: 0.23, deck: 0.63}
 # Which J2 pin drives which thruster, and the ESC power switch: pins.yaml.
+# hydroid's vehicle folder (URDF + hydroid.yaml): hydroid/ here. astro.env is exported as written (only ~ expands), so
+# the path is the dev container's workspace (the ROS commands run there: ~/roboboat_ws/profiles is this repository).
+astro:
+  env: {HYDROID_VEHICLE: ~/roboboat_ws/profiles/blastoise/hydroid}

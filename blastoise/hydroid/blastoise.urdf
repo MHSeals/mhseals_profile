@@ -1,0 +1,206 @@
+<?xml version="1.0" ?>
+<!-- blastoise for hydroid: xacro-expanded from astro_dock src/mhseals_nav description/blastoise/blastoise.xacro @ d61b420
+     (xacro 2026-12-04), then every visual and mesh collision (package:// paths) removed; the xacro's own box and
+     cylinder collisions kept. Inertials, joints and frames unchanged (identical to hydroid descriptions/omni_boat).
+     Regenerate when the xacro changes. -->
+<robot name="blastoise">
+  <link name="base_link">
+    <collision name="cross_bar_collision">
+      <origin rpy="0 0 0" xyz="0 0 -0.01909" />
+      <geometry>
+        <box size="0.63446 0.43826 0.02435" />
+      </geometry>
+    </collision>
+    <collision name="ee_box_collision">
+      <origin rpy="0 0 0" xyz="0 0 0.06988" />
+      <geometry>
+        <box size="0.50929 0.43980 0.17333" />
+      </geometry>
+    </collision>
+    <collision name="head_collision">
+      <origin rpy="0 0 0" xyz="-0.36901 0 0.00696" />
+      <geometry>
+        <box size="0.18120 0.18120 0.18120" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="10.0" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="0.195" ixy="0" ixz="0" iyy="0.364" iyz="0" izz="0.492" />
+    </inertial>
+  </link>
+  <link name="left_hull_link">
+    <inertial>
+      <mass value="9.0" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="0.873" ixy="0" ixz="0" iyy="0.049" iyz="0" izz="0.862" />
+    </inertial>
+    <collision name="hull_box">
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <box size="0.16 1.06 0.2" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hull_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="left_hull_link" />
+    <origin rpy="0 0 -1.57080" xyz="0 0.33020 -0.08000" />
+  </joint>
+  <link name="right_hull_link">
+    <inertial>
+      <mass value="9.0" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="0.873" ixy="0" ixz="0" iyy="0.049" iyz="0" izz="0.862" />
+    </inertial>
+    <collision name="hull_box">
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <box size="0.16 1.06 0.2" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hull_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="right_hull_link" />
+    <origin rpy="0 0 -1.57080" xyz="0 -0.33020 -0.07800" />
+  </joint>
+  <link name="sensor_mount_link">
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.15839" />
+      <geometry>
+        <cylinder length="0.34194" radius="0.07246" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3" />
+      <origin rpy="0 0 0" xyz="0 0 0.15839" />
+      <inertia ixx="0.0033" ixy="0" ixz="0" iyy="0.0033" iyz="0" izz="0.0008" />
+    </inertial>
+  </link>
+  <joint name="sensor_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="sensor_mount_link" />
+    <origin rpy="0 0 0" xyz="0.2921 0.0 -0.0126" />
+  </joint>
+  <link name="front_camera_link">
+    </link>
+  <joint name="front_camera_joint" type="fixed">
+    <parent link="sensor_mount_link" />
+    <child link="front_camera_link" />
+    <origin rpy="0 0 0" xyz="0.13955 0.0 0.12455" />
+  </joint>
+  <link name="lidar_link">
+    </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="sensor_mount_link" />
+    <child link="lidar_link" />
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.2477" />
+  </joint>
+  <link name="box_link" />
+  <joint name="box_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="box_link" />
+    <origin rpy="0 0 0" xyz="0 0 -0.0126" />
+  </joint>
+  <link name="gps_link" />
+  <joint name="gps_link_joint" type="fixed">
+    <parent link="box_link" />
+    <child link="gps_link" />
+    <origin xyz="0.0699 -0.1207 0.108" />
+  </joint>
+  <link name="imu_link" />
+  <joint name="imu_link_joint" type="fixed">
+    <parent link="box_link" />
+    <child link="imu_link" />
+    <origin xyz="-0.0572 -0.1016 0.108" />
+  </joint>
+  <link name="front_left_thruster_link">
+    <inertial>
+      <mass value="0.42700" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.00073" ixy="0" ixz="0" iyy="0.00073" iyz="0" izz="0.00056" />
+    </inertial>
+  </link>
+  <joint name="front_left_thruster_link_joint" type="fixed">
+    <parent link="left_hull_link" />
+    <child link="front_left_thruster_link" />
+    <origin rpy="1.57080 0 2.35619" xyz="-0.01287 0.26637 -0.28232" />
+    <ros2_control>
+      <param name="thruster">true</param>
+    </ros2_control>
+  </joint>
+  <link name="front_left_propeller_link">
+    </link>
+  <joint name="front_left_propeller_link_joint" type="fixed">
+    <parent link="front_left_thruster_link" />
+    <child link="front_left_propeller_link" />
+    <origin xyz="0 0 -0.00299" />
+  </joint>
+  <link name="rear_left_thruster_link">
+    <inertial>
+      <mass value="0.42700" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.00073" ixy="0" ixz="0" iyy="0.00073" iyz="0" izz="0.00056" />
+    </inertial>
+  </link>
+  <joint name="rear_left_thruster_link_joint" type="fixed">
+    <parent link="left_hull_link" />
+    <child link="rear_left_thruster_link" />
+    <origin rpy="1.57080 0 0.78540" xyz="-0.01277 -0.26625 -0.28232" />
+    <ros2_control>
+      <param name="thruster">true</param>
+    </ros2_control>
+  </joint>
+  <link name="rear_left_propeller_link">
+    </link>
+  <joint name="rear_left_propeller_link_joint" type="fixed">
+    <parent link="rear_left_thruster_link" />
+    <child link="rear_left_propeller_link" />
+    <origin xyz="0 0 -0.00299" />
+  </joint>
+  <link name="front_right_thruster_link">
+    <inertial>
+      <mass value="0.42700" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.00073" ixy="0" ixz="0" iyy="0.00073" iyz="0" izz="0.00056" />
+    </inertial>
+  </link>
+  <joint name="front_right_thruster_link_joint" type="fixed">
+    <parent link="right_hull_link" />
+    <child link="front_right_thruster_link" />
+    <origin rpy="1.57080 0 -2.35619" xyz="0.01287 0.26636 -0.28432" />
+    <ros2_control>
+      <param name="thruster">true</param>
+    </ros2_control>
+  </joint>
+  <link name="front_right_propeller_link">
+    </link>
+  <joint name="front_right_propeller_link_joint" type="fixed">
+    <parent link="front_right_thruster_link" />
+    <child link="front_right_propeller_link" />
+    <origin xyz="0 0 -0.00299" />
+  </joint>
+  <link name="rear_right_thruster_link">
+    <inertial>
+      <mass value="0.42700" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.00073" ixy="0" ixz="0" iyy="0.00073" iyz="0" izz="0.00056" />
+    </inertial>
+  </link>
+  <joint name="rear_right_thruster_link_joint" type="fixed">
+    <parent link="right_hull_link" />
+    <child link="rear_right_thruster_link" />
+    <origin rpy="1.57080 0 -0.78540" xyz="0.01282 -0.26630 -0.28432" />
+    <ros2_control>
+      <param name="thruster">true</param>
+    </ros2_control>
+  </joint>
+  <link name="rear_right_propeller_link">
+    </link>
+  <joint name="rear_right_propeller_link_joint" type="fixed">
+    <parent link="rear_right_thruster_link" />
+    <child link="rear_right_propeller_link" />
+    <origin xyz="0 0 -0.00299" />
+  </joint>
+</robot>
