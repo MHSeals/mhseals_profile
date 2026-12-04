@@ -1,0 +1,29 @@
+# hydroid's description of blastoise (astro hydroid ...; HYDROID_VEHICLE points here through the blastoise profile's
+# astro.env). Topics are mhseals_hardware's (config/default.yaml topics + pwm_topic); hydroid drives the effort lane
+# (the mux's auto input), so RC, the mux's stops and the driver's e-stop still rule every command it sends.
+name: blastoise                       # the mhseals RoboBoat catamaran
+urdf: blastoise.urdf                  # robot description, relative to this file
+hull: surface                         # surface craft: planar channel only (surge, sway, yaw)
+thrusters:                            # 4 x T200 in an X at 45 deg; fully actuated in the plane
+  links: [front_left_thruster_link, front_right_thruster_link, rear_right_thruster_link, rear_left_thruster_link]   # FL FR RR RL: the mixer's and /thrusters/pwm order
+  axis: [0, 0, -1]                    # thrust along link -z for a positive effort (mhseals_hardware thruster_mixer layout)
+  curve: t200                         # Blue Robotics T200 datasheet maxima
+  voltage: 16                         # 4S pack, charged
+io:                                   # mhseals_hardware topics
+  command: /cmd_vel_effort            # topics.effort: normalised body effort (Twist: surge, sway, yaw in [-1, 1]) into the mux's auto lane
+  odom: /odom/local                   # topics.odom: local EKF odometry (nav_msgs/Odometry)
+  thrusters: {topic: /thrusters/pwm, type: pwm, neutral: 1500, span: 400}   # pwm_topic: the driver's readback (UInt16MultiArray, FL FR RR RL, us); above 1500 = positive effort unless hardware.yaml reversed[] is set
+  observed: /cmd_vel/applied          # topics.applied: the mux's output (Twist), what the stack actually applied
+arena: {x: 30, y: 15}                 # m of clear water around the start (lake); use less in a pool
+mass: 31.0                            # kg, weighed/corpus-fit (as hydroid's omni_boat); the URDF sums to 30.0
+notes: >-                             # provenance and assumptions
+  URDF: xacro-expanded from mhseals_nav description/blastoise/blastoise.xacro @ d61b420, meshes stripped.
+  Thrusters at x +-0.266, y +-0.343 (REP-103). Topics checked against mhseals_hardware config/default.yaml
+  (topics.effort, topics.odom, topics.applied, pwm_topic). If the boat's hardware.yaml sets reversed[] for a
+  thruster, add io.thrusters.reversed to match, or the readback sign of that thruster is wrong.
+export:                               # what astro apply sets live on the running stack (no restart needed)
+  astro:
+    live:
+      - {node: /thruster_pwm_node, param: decoupling, key: decoupling}
+      - {node: /thruster_pwm_node, param: decoupling_negative, key: decoupling_negative, fallback: decoupling}
+      - {node: /command_mux, param: auto_trim, key: command_mux.auto_trim}

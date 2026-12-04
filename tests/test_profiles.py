@@ -102,7 +102,7 @@ class ShippedProfiles(unittest.TestCase):
             run = self.hw('--host', host, 'hosts', 'repos')
             self.assertEqual(run.returncode, 0, run.stderr)
             return [line.split()[0] for line in run.stdout.splitlines()]
-        everyone = ['tether', 'mhseals_hardware', 'mhseals_nav']
+        everyone = ['tether', 'mhseals_hardware', 'mhseals_nav', 'hydroid']
         self.assertEqual(repos('blastoise-odroid'), everyone)
         self.assertEqual(repos('blastoise-jetson'), everyone)
         station = everyone + ['rviz-plugin-zed-od', 'zed-ros2-wrapper']

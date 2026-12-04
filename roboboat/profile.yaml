@@ -14,8 +14,11 @@ astro:
   instance_env: null                          # the sim backend's instance variable (ASTRO_SIM_INSTANCE=N); the sim robot sets it
   sim_time: false                             # astro test follows /clock; the sim robot sets it
   # Variables astro exports to every command it starts for this robot. MHSEALS_SIM=true (the sim robot) makes
-  # mhseals launch files, drive and run_task/trial default to the sim clock; unset is false.
-  env: {}
+  # mhseals launch files, drive and run_task/trial default to the sim clock ('false' here, as unset). HYDROID_VEHICLE:
+  # hydroid's vehicle folder (URDF + hydroid.yaml) for `astro hydroid ...`; a boat sets it ('' here: hydroid then
+  # asks for --vehicle). Every key is declared here so a member can override it (merge refuses a new key once
+  # this map is not empty); never null (it would export the string None).
+  env: {MHSEALS_SIM: 'false', HYDROID_VEHICLE: ''}
   help: [{file: '${CRANE_DIR:-~/crane_ml}/help.yaml', place: host}]   # crane's verbs (astro crane doctor, ...); crane is installed on the computer, not in its container
   update: ['${CRANE_DIR:-~/crane_ml}/bin/crane update']   # astro update runs it after the repos: crane's checkout (ff-only) and release player
   bundle_next: 'next: astro crane fit {bundle}'  # printed after astro bundle
