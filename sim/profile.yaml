@@ -1,4 +1,4 @@
-# The crane_ml sim as a robot: blastoise's facts on this machine only, on a private ROS domain, with its own
+# The crane sim as a robot: blastoise's facts on this machine only, on a private ROS domain, with its own
 # state file and data dir so a sim run never touches the boat's values. Sim-ness is this profile's, not the
 # run lines': its stacks start with the boat's commands; MHSEALS_SIM gives them the sim clock, and pins.yaml's
 # virtual board gives drive its topic outputs.
@@ -11,7 +11,7 @@ registry: devices.yaml
 astro:
   state: ~/.config/mhseals/hardware_sim.yaml
   data: bags/sim
-  sim: '${CRANE_DIR:-~/crane_ml}/bin/crane sim'   # the sim backend; astro exports this profile's env
+  sim: 'crane sim'   # the sim backend: the crane on PATH (~/.local/bin/crane, a checkout or a release); astro exports this profile's env
   instance_env: CRANE_SIM_INSTANCE   # ASTRO_SIM_INSTANCE=N runs instance N (domain 101-N, container sim_up_ros_N)
   sim_time: true     # astro test follows /clock
   env: {MHSEALS_SIM: 'true'}   # mhseals defaults: sim / use_sim_time true
