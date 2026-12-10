@@ -14,7 +14,9 @@ astro:
   sim: 'crane sim'   # the sim backend: the crane on PATH (~/.local/bin/crane, a checkout or a release); astro exports this profile's env
   instance_env: CRANE_SIM_INSTANCE   # ASTRO_SIM_INSTANCE=N runs instance N (domain 101-N, container sim_up_ros_N)
   sim_time: true     # astro test follows /clock
-  env: {MHSEALS_SIM: 'true'}   # mhseals defaults: sim / use_sim_time true
+  # mhseals defaults: sim / use_sim_time true; crane finds the mhseals stack in this workspace (crane expands
+  # $ROS_WS, which astro sets to it), so crane sim up's auto stack is the team's on any computer, no crane.yaml needed
+  env: {MHSEALS_SIM: 'true', CRANE_STACKS: '$ROS_WS/src/mhseals_nav/config/crane'}
   field: {auto: false}   # sim runs file no automatic issues (astro issue still works)
   # drive, mapping and navigation run the boat's lines in the sim container; the sim backend already runs the
   # sensors (its bridge), localization, perception and its own navigation. astro up navigation --with PRESET stops

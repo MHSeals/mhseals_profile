@@ -17,8 +17,9 @@ astro:
   # mhseals launch files, drive and run_task/trial default to the sim clock ('false' here, as unset). HYDROID_VEHICLE:
   # hydroid's vehicle folder (URDF + hydroid.yaml) for `astro hydroid ...`; a boat sets it ('' here: hydroid then
   # asks for --vehicle). Every key is declared here so a member can override it (merge refuses a new key once
-  # this map is not empty); never null (it would export the string None).
-  env: {MHSEALS_SIM: 'false', HYDROID_VEHICLE: ''}
+  # this map is not empty); never null (it would export the string None). CRANE_STACKS: where crane finds team stack
+  # files (the sim robot sets it; '' here: crane's own settings).
+  env: {MHSEALS_SIM: 'false', HYDROID_VEHICLE: '', CRANE_STACKS: ''}
   help: [{file: '~/.local/share/crane/root/help.yaml', place: host}]   # crane's verbs (astro crane doctor, ...): the crane on PATH, a checkout or a release (crane's install points root at it); installed on the computer, not in its container
   update: ['crane update']   # astro update runs it after the repos: the crane on PATH updates itself (a checkout ff-only, a release its wheel) and the player
   bundle_next: 'next: astro crane fit {bundle}'  # printed after astro bundle
