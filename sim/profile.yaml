@@ -16,7 +16,9 @@ astro:
   sim_time: true     # astro test follows /clock
   # mhseals defaults: sim / use_sim_time true; crane finds the mhseals stack in this workspace (crane expands
   # $ROS_WS, which astro sets to it), so crane sim up's auto stack is the team's on any computer, no crane.yaml needed
-  env: {MHSEALS_SIM: 'true', CRANE_STACKS: '$ROS_WS/src/mhseals_nav/config/crane'}
+  # rviz2 opens the team's nav view (the boat, its plan and path, the costmaps, the goal tool) on the sim's clock
+  env: {MHSEALS_SIM: 'true', CRANE_STACKS: '$ROS_WS/src/mhseals_nav/config/crane',
+        ASTRO_RVIZ_CONFIG: '$ROS_WS/src/mhseals_nav/rviz2/nav.rviz'}
   field: {auto: false}   # sim runs file no automatic issues (astro issue still works)
   # drive, mapping and navigation run the boat's lines in the sim container; the sim backend already runs the
   # sensors (its bridge), localization, perception and its own navigation. astro up navigation --with PRESET stops
